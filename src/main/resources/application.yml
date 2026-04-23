@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: distributed-task-scheduler
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+scheduler:
+  worker-id: ${WORKER_ID:${spring.application.name}-${random.uuid}}
+  poll-delay-ms: ${WORKER_POLL_DELAY_MS:750}
+  max-attempts: ${JOB_MAX_ATTEMPTS:4}
+  lease-seconds: ${JOB_LEASE_SECONDS:45}
+  retry-base-delay-ms: ${JOB_RETRY_BASE_DELAY_MS:2000}
+  retry-max-delay-ms: ${JOB_RETRY_MAX_DELAY_MS:30000}
